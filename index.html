@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iman Sharif | Case Archive</title>
+<meta name="description" content="The case archive of Iman Sharif, final-year Cyber Security student at Aston University: intrusion detection, IoT testing, secure development and social engineering.">
+<style>
+:root{--bg:#070a12;--panel:#0d1220;--panel2:#111829;--line:#1c2540;--ink:#e6eaf3;--muted:#8590ab;--cyan:#35d4e0;--red:#ff4d5e;--amber:#f5b942;--paper:#ece6d8;--mono:"Cascadia Code","JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;line-height:1.55;font-size:15px}
+a{color:inherit}
+.mono{font-family:var(--mono)}
+/* top bar */
+header.top{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line);background:linear-gradient(#0b101c,#080c15)}
+.brand{display:flex;align-items:center;gap:12px}
+.badge{width:30px;height:30px;border:1.5px solid var(--cyan);border-radius:7px;display:grid;place-items:center;color:var(--cyan);font-family:var(--mono);font-weight:700;font-size:13px}
+.brand b{letter-spacing:.06em;font-size:15px}
+.active{font-family:var(--mono);font-size:11px;color:var(--muted);border-left:1px solid var(--line);padding-left:14px;margin-left:4px}
+.active span{color:var(--cyan);display:block;letter-spacing:.2em;font-size:10px}
+.toplinks{display:flex;gap:10px}
+.tbtn{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:8px 13px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--muted);background:var(--panel)}
+.tbtn.hot{border-color:var(--cyan);color:var(--cyan);background:rgba(53,212,224,.08)}
+.tbtn:hover{color:var(--ink);border-color:var(--cyan)}
+/* layout */
+.app{display:grid;grid-template-columns:300px 1fr 320px;height:calc(100vh - 58px)}
+aside{border-right:1px solid var(--line);background:var(--panel);overflow:auto}
+aside.right{border-right:none;border-left:1px solid var(--line)}
+.sec{padding:16px 18px;border-bottom:1px solid var(--line)}
+.sec h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between}
+.brief{font-family:var(--mono);font-size:12px;color:#b7c0d8;border:1px solid var(--line);background:#0a0f1b;padding:12px;border-radius:6px;font-style:italic;line-height:1.7}
+.subject{display:flex;gap:12px;align-items:center}
+.mug{width:58px;height:58px;border-radius:8px;border:1px solid var(--line);background:repeating-linear-gradient(0deg,#131b30 0 4px,#0f1628 4px 8px);display:grid;place-items:center;font-family:var(--serif);font-size:24px;font-weight:700;color:var(--cyan)}
+.subject b{display:block;font-size:15px}
+.subject small{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.12em}
+.facts{margin-top:12px;display:grid;gap:6px}
+.fact{display:flex;justify-content:space-between;font-size:12.5px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.fact span{color:var(--muted)}
+.fact b{font-weight:600;text-align:right}
+.loc{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border:1px solid var(--line);border-radius:6px;margin-bottom:7px;font-size:13px;background:#0a0f1b}
+.loc em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.1em;padding:2px 7px;border-radius:4px}
+.ok{color:#4fe0a2;border:1px solid rgba(79,224,162,.3)}
+.cur{color:var(--amber);border:1px solid rgba(245,185,66,.35)}
+.nxt{color:var(--cyan);border:1px solid rgba(53,212,224,.35)}
+/* board */
+main{position:relative;overflow:hidden;background:
+radial-gradient(circle at 50% 40%,rgba(53,212,224,.05),transparent 60%),
+linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/34px 34px,
+linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/34px 34px,var(--bg)}
+.boardbar{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.chipbar{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;align-items:center}
+.chipbar b{font-family:var(--mono);font-size:11px;letter-spacing:.22em;margin-right:6px}
+.chipbar button{font-family:var(--mono);font-size:10px;letter-spacing:.1em;padding:4px 9px;border-radius:4px;border:1px solid var(--line);background:#0a0f1b;color:var(--muted);cursor:pointer;text-transform:uppercase}
+.chipbar button.on{border-color:var(--cyan);color:var(--cyan)}
+.coords{font-family:var(--mono);font-size:11px;color:var(--muted)}
+svg#strings{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.pin{position:absolute;z-index:2;width:176px;background:var(--paper);color:#15171d;padding:9px 9px 12px;border-radius:2px;box-shadow:0 14px 30px rgba(0,0,0,.55);cursor:pointer;transition:transform .2s,box-shadow .2s;user-select:none}
+.pin::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--red);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.pin:hover,.pin.sel{transform:rotate(0) scale(1.05)!important;box-shadow:0 20px 40px rgba(0,0,0,.6),0 0 0 2px var(--cyan)}
+.shot{height:66px;border-radius:2px;background:#0b1120;display:grid;place-items:center;position:relative;overflow:hidden}
+.shot svg{width:46px;height:46px}
+.shot .no{position:absolute;top:6px;left:7px;font-family:var(--mono);font-size:9.5px;color:#7ea4c4;letter-spacing:.12em}
+.shot .st{position:absolute;bottom:6px;right:7px;font-family:var(--mono);font-size:9px;padding:1px 6px;border-radius:3px}
+.st.closed{background:rgba(79,224,162,.15);color:#4fe0a2}
+.st.open{background:rgba(245,185,66,.15);color:var(--amber)}
+.pin h3{font-family:var(--serif);font-size:14.5px;margin-top:8px;line-height:1.25;text-transform:uppercase;letter-spacing:.02em}
+.pin p{font-size:11.5px;color:#4a4d57;margin-top:4px;line-height:1.4}
+.note{position:absolute;z-index:2;background:#f5d76e;color:#2a2410;font-family:var(--mono);font-size:11px;padding:10px 12px;width:150px;box-shadow:0 10px 20px rgba(0,0,0,.45);line-height:1.5}
+.hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:999px;z-index:3}
+/* case drawer */
+.drawer{position:absolute;z-index:4;left:18px;bottom:18px;width:min(460px,calc(100% - 36px));max-height:calc(100% - 80px);overflow:auto;background:var(--panel2);border:1px solid var(--cyan);border-radius:10px;box-shadow:0 30px 70px rgba(0,0,0,.6);display:none}
+.drawer.show{display:block;animation:up .25s ease}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dh small{font-family:var(--mono);font-size:10.5px;color:var(--cyan);letter-spacing:.18em}
+.dh h2{font-family:var(--serif);font-size:20px;margin-top:3px}
+.x{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer}
+.db{padding:14px 16px}
+.blk{margin-bottom:14px}
+.blk h5{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.blk p,.blk li{font-size:13.5px;color:#c3cbe0}
+.blk ul{padding-left:16px}
+.ev{display:flex;flex-wrap:wrap;gap:6px}
+.ev span{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:4px;background:#0a0f1b;border:1px solid var(--line);color:#a9b6d6}
+.verdict{border-left:3px solid var(--amber);padding:8px 12px;background:rgba(245,185,66,.06);font-size:13.5px}
+.db a.lnk{display:inline-block;margin-top:4px;font-family:var(--mono);font-size:12px;color:var(--cyan);text-decoration:none}
+/* right column */
+.case-list .ci{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:7px;margin-bottom:8px;cursor:pointer;background:#0a0f1b;transition:.15s}
+.ci:hover,.ci.sel{border-color:var(--cyan);background:rgba(53,212,224,.06)}
+.ci .n{font-family:var(--mono);font-size:11px;color:var(--cyan);width:34px}
+.ci b{font-size:13px;display:block}
+.ci small{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.skills .ev{margin-bottom:4px}
+.final select{width:100%;background:#0a0f1b;border:1px solid var(--line);color:var(--ink);padding:9px;border-radius:6px;font-size:13px}
+.warrant{display:block;margin-top:10px;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.25em;padding:12px;border-radius:6px;border:1px solid var(--line);color:var(--muted);text-decoration:none;pointer-events:none;transition:.2s}
+.warrant.ready{border-color:var(--cyan);color:#041417;background:var(--cyan);pointer-events:auto}
+.final p{font-size:12px;color:var(--muted);margin-top:8px}
+/* mobile */
+@media(max-width:1000px){
+ .app{display:block;height:auto}aside{border:none;border-bottom:1px solid var(--line)}
+ main{height:auto;padding:70px 14px 20px}svg#strings,.note,.hint{display:none}
+ .pin{position:relative!important;left:auto!important;top:auto!important;width:auto;transform:none!important;margin-bottom:18px}
+ .drawer{position:fixed;left:10px;right:10px;bottom:10px;width:auto;max-height:80vh}
+ .active,.toplinks .tbtn:not(.hot){display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="brand"><div class="badge">IS</div><b>IMAN SHARIF</b><div class="active"><span>ACTIVE INVESTIGATION</span>Who should you hire for cyber security?</div></div>
+<div class="toplinks"><a class="tbtn" href="https://github.com/Iman-Asif" target="_blank" rel="noopener">GitHub</a><a class="tbtn hot" href="https://www.linkedin.com/in/iman-asif-yaqoob-sharif-42553b244/" target="_blank" rel="noopener">Contact subject</a></div>
+</header>
+
+<div class="app">
+<aside>
+<div class="sec"><h4>Case briefing</h4>
+<p class="brief">A final-year Cyber Security student keeps turning up at the scene of security problems: networks, web apps, smart devices, a hospital phishing test, even a live warehouse rollout. Each time, the problem is found, documented and fixed. Review the evidence and reach your own verdict.</p></div>
+<div class="sec"><h4>Subject profile</h4>
+<div class="subject"><div class="mug">IS</div><div><b>Iman Sharif</b><small>CYBER SECURITY · BLUE TEAM</small></div></div>
+<div class="facts">
+<div class="fact"><span>Base</span><b>Birmingham, UK</b></div>
+<div class="fact"><span>University</span><b>Aston · BSc Cybersecurity</b></div>
+<div class="fact"><span>Grades</span><b>First-class (71.8%)</b></div>
+<div class="fact"><span>Industry</span><b>DHL · year in industry</b></div>
+<div class="fact"><span>Languages</span><b>5 spoken</b></div>
+<div class="fact"><span>Available</span><b>Summer 2027</b></div>
+</div></div>
+<div class="sec"><h4>Known locations</h4>
+<div class="loc">Solihull College · D*D*D*<em class="ok">CLEARED</em></div>
+<div class="loc">WorldSkills UK 2023<em class="ok">CLEARED</em></div>
+<div class="loc">Digital Innovators<em class="ok">CLEARED</em></div>
+<div class="loc">DHL · placement year<em class="ok">CLEARED</em></div>
+<div class="loc">Aston · final year<em class="cur">ACTIVE</em></div>
+<div class="loc">Your team<em class="nxt">NEXT?</em></div>
+</div>
+</aside>
+
+<main id="board">
+<div class="boardbar"><div class="chipbar"><b>EVIDENCE BOARD</b><button class="on" id="tStrings">Strings</button><button id="tShuffle">Shuffle</button></div><span class="coords">click any case file to open it · 52.4862° N, 1.8904° W</span></div>
+<svg id="strings"></svg>
+<div class="note" style="left:81%;top:40%;transform:rotate(3deg)">Every case ends the same way: <b>found it, proved it, fixed it.</b></div>
+<div id="pins"></div>
+
+<section class="drawer" id="drawer" aria-live="polite"></section>
+</main>
+
+<aside class="right">
+<div class="sec case-list"><h4>Case files <span>9</span></h4><div id="list"></div></div>
+<div class="sec skills"><h4>Tools found at the scene</h4>
+<div class="ev"><span>snort</span><span>wireshark</span><span>nmap</span><span>kali linux</span><span>owasp zap</span><span>iptables</span><span>python</span><span>php</span><span>sql</span><span>java</span><span>c#</span><span>bash</span><span>set toolkit</span><span>html/css</span><span>ssl/tls</span><span>blockchain</span><span>micro focus alm</span></div></div>
+<div class="sec final"><h4>Final verdict</h4>
+<select id="verdict"><option value="">Select your verdict…</option><option>Shortlist for interview</option><option>Hire for graduate scheme</option><option>Needs more evidence</option></select>
+<a class="warrant" id="warrant" href="https://www.linkedin.com/in/iman-asif-yaqoob-sharif-42553b244/" target="_blank" rel="noopener">ISSUE INVITE</a>
+<p id="vmsg">Make a decision to contact the subject.</p></div>
+</aside>
+</div>
+
+<script>
+const ICON={
+cam:'<svg viewBox="0 0 64 64" fill="none" stroke="#35d4e0" stroke-width="2.5"><rect x="10" y="20" width="34" height="24" rx="4"/><path d="M44 28l12-6v20l-12-6"/><circle cx="27" cy="32" r="6"/></svg>',
+net:'<svg viewBox="0 0 64 64" fill="none" stroke="#ff4d5e" stroke-width="2.5"><path d="M32 8l20 8v14c0 13-9 22-20 26-11-4-20-13-20-26V16z"/><path d="M24 32l6 6 11-12"/></svg>',
+web:'<svg viewBox="0 0 64 64" fill="none" stroke="#f5b942" stroke-width="2.5"><rect x="8" y="12" width="48" height="38" rx="4"/><path d="M8 22h48M24 36l-6 4 6 4M40 36l6 4-6 4M35 32l-6 16"/></svg>',
+fish:'<svg viewBox="0 0 64 64" fill="none" stroke="#35d4e0" stroke-width="2.5"><path d="M10 32c8-12 26-14 38-4l8-6v20l-8-6c-12 10-30 8-38-4z"/><circle cx="22" cy="30" r="2"/></svg>',
+lock:'<svg viewBox="0 0 64 64" fill="none" stroke="#35d4e0" stroke-width="2.5"><rect x="14" y="28" width="36" height="26" rx="4"/><path d="M22 28v-8a10 10 0 0120 0v8"/><circle cx="32" cy="41" r="3"/></svg>',
+team:'<svg viewBox="0 0 64 64" fill="none" stroke="#f5b942" stroke-width="2.5"><circle cx="22" cy="24" r="7"/><circle cx="42" cy="24" r="7"/><path d="M8 50c2-9 8-13 14-13s12 4 14 13M28 50c2-9 8-13 14-13s12 4 14 13"/></svg>',
+chain:'<svg viewBox="0 0 64 64" fill="none" stroke="#4fe0a2" stroke-width="2.5"><rect x="6" y="22" width="16" height="16" rx="3"/><rect x="24" y="22" width="16" height="16" rx="3"/><rect x="42" y="22" width="16" height="16" rx="3"/><path d="M22 30h2M40 30h2"/><circle cx="32" cy="48" r="5"/><path d="M32 38v5"/></svg>',
+law:'<svg viewBox="0 0 64 64" fill="none" stroke="#f5b942" stroke-width="2.5"><path d="M32 10v44M18 54h28M14 20h36M20 20l-8 16h16zM44 20l-8 16h16z"/></svg>',
+box:'<svg viewBox="0 0 64 64" fill="none" stroke="#4fe0a2" stroke-width="2.5"><path d="M32 8l22 11v26L32 56 10 45V19z"/><path d="M10 19l22 11 22-11M32 30v26"/></svg>'};
+const cases=[
+{id:'001',key:'cam',title:'Smart Camera Investigation',short:'Is a home IoT camera safe to trust?',status:'open',x:8,y:1,r:-3,
+ brief:'Final-year project. A connected camera sits on home networks, but how secure is it really?',
+ method:['Mapped open ports and services with Nmap.','Captured and analysed its traffic in Wireshark.','Tested how it handles authentication.'],
+ evidence:['nmap','wireshark','kali linux','risk assessment'],
+ verdict:'In progress. Findings and fixes will be published here in 2027.',link:null},
+{id:'002',key:'net',title:'Snort IDS/IPS Lab',short:'Detecting, then blocking, SQL injection.',status:'closed',x:33,y:0,r:2,
+ brief:'Can a network intrusion system stop a real SQL injection attack on a vulnerable student portal?',
+ method:['Built an isolated Kali + Ubuntu lab with a deliberately vulnerable app.','Wrote custom Snort rules, then moved from alerting to inline blocking with iptables/NFQUEUE.','Proved results with a Python test harness and Wireshark captures.'],
+ evidence:['snort','iptables','nfqueue','wireshark','python'],
+ verdict:'3 of 4 attack variants blocked, 0 normal requests broken. 1 false negative found and reported honestly, with a fix proposed.',link:'https://github.com/Iman-Asif/snort-ids-ips-sql-injection-lab'},
+{id:'003',key:'web',title:'JobTrail Secure App',short:'Built insecure on purpose, then hardened.',status:'closed',x:58,y:2,r:-2,
+ brief:'Secure Programming coursework: what changes when you build the same web app twice, once badly and once securely?',
+ method:['Built a PHP/MariaDB job tracker with deliberate weaknesses.','Scanned it with OWASP ZAP against the OWASP Top 10.','Rebuilt it with prepared statements, authorisation checks, output encoding and secure sessions.'],
+ evidence:['php','mariadb','owasp zap','owasp top 10'],
+ verdict:'Weaknesses fixed and results reported before and after. Write-up coming soon.',link:null},
+{id:'004',key:'fish',title:'Hospital Phishing Test',short:'Would hospital staff click the link?',status:'closed',x:8,y:33,r:2,
+ brief:'Human Factors in Security coursework (82%): a fictional hospital holds thousands of patients\' records. How would attackers trick its staff, and how do you test and protect against it safely?',
+ method:['Compared phishing, vishing and pretexting, and chose phishing as the biggest risk for busy hospital staff.','Planned a simulated penetration test: OSINT from websites, LinkedIn and phone lines, then a fake "IT admin" email using urgency and authority.','Used the Social Engineering Toolkit (SET) in a lab to build the test payload.','Designed a staff awareness poster and a password-hygiene policy.'],
+ evidence:['social engineering toolkit','phishing','osint','kali linux','awareness training'],
+ verdict:'Showed how easily pressure and authority can be exploited, and proposed people-focused defences: awareness posters, training and password managers.',link:null},
+{id:'005',key:'box',title:'Operation Go-Live',short:'A new system, live warehouses, no room for failure.',status:'closed',x:58,y:33,r:3,
+ brief:'Placement year at DHL: a new warehouse management system had to go live across operating sites without breaking anything.',
+ method:['Studied how teams used the old system on site.','Designed 60+ test scripts and ran 200+ functional and negative tests.','Logged defects with evidence in Micro Focus ALM and retested fixes.'],
+ evidence:['uat','micro focus alm','excel','blue yonder wms'],
+ verdict:'System went live. 50+ colleagues trained as Super User; asked to support three warehouses.',link:null},
+{id:'006',key:'law',title:'Insider vs Phishing-as-a-Service',short:'Two real UK cybercrime cases, compared.',status:'closed',x:8,y:65,r:-2,
+ brief:'Cyber Crime, Cyber Laws & Privacy coursework: why did a GCHQ intern leak top-secret files, why did one man run a phishing platform behind £100m+ of fraud, and how could both have been prevented?',
+ method:['Analysed both cases under the Computer Misuse Act 1990 and fraud law.','Explained the offenders\' choices with Rational Choice Theory.','Applied Situational Crime Prevention (Cornish & Clarke) and legal deterrence to each case.'],
+ evidence:['computer misuse act','insider threat','phishing-as-a-service','dlp','crime prevention'],
+ verdict:'Recommended Data Loss Prevention and monitoring for the insider case, and detection, takedown and provider cooperation for the phishing platform, while noting the limits of each.',link:null},
+{id:'007',key:'lock',title:'Encrypted Time Server',short:'A Java client/server that talks only over SSL.',status:'closed',x:33,y:66,r:2,
+ brief:'Secure Network Services coursework (team of two): can we build a multi-client network service that keeps messages confidential, intact and authenticated?',
+ method:['Built a multi-threaded Java client/server over TCP/IP that returns time zones on request.','Secured every connection with SSL sockets and a server certificate (Java keystore).','Configured firewall rules and inspected the traffic in Wireshark to confirm it was encrypted.'],
+ evidence:['java','ssl/tls','certificates','threading','firewall','wireshark'],
+ verdict:'Working encrypted service. Wireshark showed the handshake but no readable data, proving confidentiality.',link:null},
+{id:'008',key:'chain',title:'Blockchain Identity System',short:'Who should control your digital identity?',status:'closed',x:58,y:65,r:-3,
+ brief:'Distributed & Decentralised Applications coursework: design an identity management system users can trust without a central authority.',
+ method:['Evaluated public blockchains and chose one for transparency and decentralisation.','Selected Proof of Stake as an efficient, secure consensus mechanism.','Designed self-sovereign identity (SSI) so users control their own data.'],
+ evidence:['blockchain','proof of stake','self-sovereign identity','critical analysis'],
+ verdict:'Recommended design with honest weaknesses (cost, stake centralisation) and fixes such as layer-2 scaling and slashing.',link:null},
+{id:'009',key:'team',title:'Gamers Hive (Team Project)',short:'An online gaming store built as a team.',status:'closed',x:33,y:34,r:-1,
+ brief:'Year 2 Team Project: our team planned, designed and built "Gamers Hive", an e-commerce website for gaming hardware.',
+ method:['Agreed a team charter (Designed Alliance) and wrote the requirements and design report together.','Defined functional and non-functional requirements and use cases.','Built the site\'s About Us page in HTML and CSS, matching the shared navigation and style.'],
+ evidence:['teamwork','requirements','use cases','html','css'],
+ verdict:'Delivered as a team: shows I can plan, communicate and build to an agreed design with others.',link:null}];
+const pins=document.getElementById('pins'),list=document.getElementById('list'),dr=document.getElementById('drawer'),svg=document.getElementById('strings'),board=document.getElementById('board');
+cases.forEach((c,i)=>{
+ const d=document.createElement('div');d.className='pin';d.dataset.i=i;d.style.left=c.x+'%';d.style.top=(c.y+6)+'%';d.style.transform='rotate('+c.r+'deg)';
+ d.innerHTML='<div class="shot">'+ICON[c.key]+'<span class="no">CASE '+c.id+'</span><span class="st '+c.status+'">'+(c.status=='open'?'OPEN':'SOLVED')+'</span></div><h3>'+c.title+'</h3><p>'+c.short+'</p>';
+ d.onclick=()=>open(i);pins.appendChild(d);
+ const li=document.createElement('div');li.className='ci';li.dataset.i=i;li.innerHTML='<span class="n">#'+c.id+'</span><div><b>'+c.title+'</b><small>'+(c.status=='open'?'OPEN · 2027':'SOLVED')+'</small></div>';li.onclick=()=>open(i);list.appendChild(li)});
+function open(i){const c=cases[i];document.querySelectorAll('.pin,.ci').forEach(e=>e.classList.toggle('sel',+e.dataset.i===i));
+ dr.innerHTML='<div class="dh"><div><small>CASE '+c.id+' · '+(c.status=='open'?'OPEN':'SOLVED')+'</small><h2>'+c.title+'</h2></div><button class="x" aria-label="Close" onclick="closeD()">×</button></div><div class="db">'+
+ '<div class="blk"><h5>The question</h5><p>'+c.brief+'</p></div>'+
+ '<div class="blk"><h5>Method</h5><ul>'+c.method.map(m=>'<li>'+m+'</li>').join('')+'</ul></div>'+
+ '<div class="blk"><h5>Evidence</h5><div class="ev">'+c.evidence.map(e=>'<span>'+e+'</span>').join('')+'</div></div>'+
+ '<div class="blk"><h5>Outcome</h5><p class="verdict">'+c.verdict+'</p>'+(c.link?'<a class="lnk" href="'+c.link+'" target="_blank" rel="noopener">Open full case file on GitHub →</a>':'')+'</div></div>';
+ dr.classList.add('show')}
+function closeD(){dr.classList.remove('show');document.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'))}
+const links=[[0,1,'#35d4e0'],[1,2,'#ff4d5e'],[0,3,'#f5b942'],[1,8,'#35d4e0'],[3,5,'#ff4d5e'],[8,4,'#f5b942'],[5,6,'#35d4e0'],[6,7,'#ff4d5e']];
+let showStr=true;
+function draw(){svg.innerHTML='';if(!showStr||innerWidth<=1000)return;const b=board.getBoundingClientRect();const ps=[...pins.children].map(p=>{const r=p.getBoundingClientRect();return[r.left-b.left+r.width/2,r.top-b.top+2]});
+ links.forEach(([a,c,col])=>{const[x1,y1]=ps[a],[x2,y2]=ps[c];const mx=(x1+x2)/2,my=Math.max(y1,y2)+40;const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M'+x1+' '+y1+' Q'+mx+' '+my+' '+x2+' '+y2);p.setAttribute('stroke',col);p.setAttribute('stroke-width','1.6');p.setAttribute('fill','none');p.setAttribute('stroke-dasharray','5 5');p.setAttribute('opacity','.75');svg.appendChild(p)})}
+addEventListener('resize',draw);setTimeout(draw,50);
+document.getElementById('tStrings').onclick=e=>{showStr=!showStr;e.target.classList.toggle('on',showStr);draw()};
+document.getElementById('tShuffle').onclick=()=>{[...pins.children].forEach(p=>{p.style.transform='rotate('+(Math.random()*8-4).toFixed(1)+'deg)';p.style.left=(4+Math.random()*68)+'%';p.style.top=(12+Math.random()*58)+'%'});setTimeout(draw,220)};
+const v=document.getElementById('verdict'),w=document.getElementById('warrant'),vm=document.getElementById('vmsg');
+v.onchange=()=>{const val=v.value;w.classList.toggle('ready',!!val);vm.textContent=val==='Needs more evidence'?'Fair. Ask me anything on LinkedIn and I\'ll show you more.':val?'Good call. Click to contact the subject on LinkedIn.':'Make a decision to contact the subject.'};
+</script>
+</body>
+</html>
