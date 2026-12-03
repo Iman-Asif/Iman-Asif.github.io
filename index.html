@@ -22,6 +22,7 @@ header.top{height:58px;display:flex;align-items:center;justify-content:space-bet
 .toplinks{display:flex;gap:10px}
 .tbtn{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:8px 13px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--muted);background:var(--panel)}
 .tbtn.hot{border-color:var(--cyan);color:var(--cyan);background:rgba(53,212,224,.08)}
+.tbtn.cv{border-color:var(--amber);color:var(--amber);background:rgba(245,185,66,.08)}
 .tbtn:hover{color:var(--ink);border-color:var(--cyan)}
 /* layout */
 .app{display:grid;grid-template-columns:300px 1fr 320px;height:calc(100vh - 58px)}
@@ -102,14 +103,15 @@ svg#strings{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-e
  main{height:auto;padding:70px 14px 20px}svg#strings,.note,.hint{display:none}
  .pin{position:relative!important;left:auto!important;top:auto!important;width:auto;transform:none!important;margin-bottom:18px}
  .drawer{position:fixed;left:10px;right:10px;bottom:10px;width:auto;max-height:80vh}
- .active,.toplinks .tbtn:not(.hot){display:none}
+ .active,.toplinks .tbtn:not(.hot):not(.cv){display:none}
+ header.top{padding:0 12px}.brand{gap:8px}.brand b{white-space:nowrap;font-size:13px}.toplinks{gap:6px}.tbtn{white-space:nowrap;padding:7px 9px;font-size:10px;letter-spacing:.08em}
 }
 </style>
 </head>
 <body>
 <header class="top">
 <div class="brand"><div class="badge">IS</div><b>IMAN SHARIF</b><div class="active"><span>ACTIVE INVESTIGATION</span>Who should you hire for cyber security?</div></div>
-<div class="toplinks"><a class="tbtn" href="https://github.com/Iman-Asif" target="_blank" rel="noopener">GitHub</a><a class="tbtn hot" href="https://www.linkedin.com/in/iman-asif-yaqoob-sharif-42553b244/" target="_blank" rel="noopener">Contact subject</a></div>
+<div class="toplinks"><a class="tbtn cv" href="Iman-Sharif-CV.pdf" target="_blank" rel="noopener">Download CV</a><a class="tbtn" href="https://github.com/Iman-Asif" target="_blank" rel="noopener">GitHub</a><a class="tbtn hot" href="https://www.linkedin.com/in/iman-asif-yaqoob-sharif-42553b244/" target="_blank" rel="noopener">Contact me</a></div>
 </header>
 
 <div class="app">
@@ -117,11 +119,11 @@ svg#strings{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-e
 <div class="sec"><h4>Case briefing</h4>
 <p class="brief">A final-year Cyber Security student keeps turning up at the scene of security problems: networks, web apps, smart devices, a hospital phishing test, even a live warehouse rollout. Each time, the problem is found, documented and fixed. Review the evidence and reach your own verdict.</p></div>
 <div class="sec"><h4>Subject profile</h4>
-<div class="subject"><div class="mug">IS</div><div><b>Iman Sharif</b><small>CYBER SECURITY · BLUE TEAM</small></div></div>
+<div class="subject"><div class="mug">IS</div><div><b>Iman Sharif</b><small>THREAT DETECTION · SECURITY TESTING</small></div></div>
 <div class="facts">
 <div class="fact"><span>Base</span><b>Birmingham, UK</b></div>
 <div class="fact"><span>University</span><b>Aston · BSc Cybersecurity</b></div>
-<div class="fact"><span>Grades</span><b>First-class (71.8%)</b></div>
+<div class="fact"><span>Grades</span><b>On track for a First (71.8%)</b></div>
 <div class="fact"><span>Industry</span><b>DHL · year in industry</b></div>
 <div class="fact"><span>Languages</span><b>5 spoken</b></div>
 <div class="fact"><span>Available</span><b>Summer 2027</b></div>
@@ -151,7 +153,7 @@ svg#strings{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-e
 <div class="ev"><span>snort</span><span>wireshark</span><span>nmap</span><span>kali linux</span><span>owasp zap</span><span>iptables</span><span>python</span><span>php</span><span>sql</span><span>java</span><span>c#</span><span>bash</span><span>set toolkit</span><span>html/css</span><span>ssl/tls</span><span>blockchain</span><span>micro focus alm</span></div></div>
 <div class="sec final"><h4>Final verdict</h4>
 <select id="verdict"><option value="">Select your verdict…</option><option>Shortlist for interview</option><option>Hire for graduate scheme</option><option>Needs more evidence</option></select>
-<a class="warrant" id="warrant" href="https://www.linkedin.com/in/iman-asif-yaqoob-sharif-42553b244/" target="_blank" rel="noopener">ISSUE INVITE</a>
+<a class="warrant" id="warrant" href="https://www.linkedin.com/in/iman-asif-yaqoob-sharif-42553b244/" target="_blank" rel="noopener">INVITE TO INTERVIEW</a>
 <p id="vmsg">Make a decision to contact the subject.</p></div>
 </aside>
 </div>
